@@ -12,7 +12,8 @@ jobs:
         uses: actions/checkout@v4
         
       - name: Stop and remove existing container
-        run: docker compose down --rmi all
+        # Kita gunakan flag -v untuk membersihkan volume jika ada
+        run: docker compose down --remove-orphans
         
       - name: Start container
-        run: docker compose up -d
+        run: docker compose up -d --build
